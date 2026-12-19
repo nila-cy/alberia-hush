@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>هیس</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="rotate-notice">برای بازی، گوشی را افقی بچرخانید</div>
+  <a id="channel-link" href="https://t.me/ALBERIAgame" target="_blank" rel="noopener">t.me/ALBERIAgame</a>
+
+  <!-- in-game HUD -->
+  <div id="hud" hidden>
+    <div class="room">اتاق <span id="room-no">000</span></div>
+    <div class="bars">
+      <div class="bar"><span class="lbl">سلامتی</span><div class="track"><div id="hp-bar"></div></div></div>
+      <div class="bar"><span class="lbl">چراغ‌قوه <b id="light-state">خاموش</b></span><div class="track"><div id="bat-bar"></div></div></div>
+      <div class="inv"><span>&#9679; <b id="gold">0</b> سکه</span><span id="keys-wrap">&#128273; <b id="keys">0</b></span><span id="crouch-ind">در حالت خمیده</span></div>
+    </div>
+    <div id="dot"></div>
+    <div id="prompt"></div>
+  </div>
+  <div id="caption"></div>
+  <div id="toast"></div>
+  <div id="slats"></div>
+  <div id="gaze"></div>
+  <div id="hurt"></div>
+  <div id="scare"></div>
+  <div id="fade"></div>
+
+  <!-- touch controls -->
+  <div id="stick"><div id="stick-knob"></div></div>
+  <div id="touch-btns">
+    <button id="t-light">چراغ‌قوه</button>
+    <button id="t-crouch">خیزیدن</button>
+    <button id="t-run">دویدن</button>
+    <button id="t-use">استفاده</button>
+  </div>
+
+  <!-- screens -->
+  <section id="title" class="screen">
+    <h1>هیس</h1>
+    <p class="sub">پنجاه اتاق تا راه خروج فاصله داری.<br>چیزی در این خانه به صداها گوش می‌دهد.</p>
+    <p class="phones">&#127911; با هدفون بازی کن؛ هر خطری پیش از رسیدن، صدایی ایجاد می‌کند.</p>
+    <button id="btn-start" class="big">ورود به خانه</button>
+    <div class="how">
+      <div><b>دبلیو، اِی، اِس، دی</b> حرکت &middot; <b>ماوس</b> نگاه کردن &middot; <b>شیفت</b> دویدن &middot; <b>سی</b> خیزیدن &middot; <b>ای</b> استفاده / پنهان شدن &middot; <b>اف</b> چراغ‌قوه</div>
+      <div class="rules">
+        <span><b>صدای غرش و لرزش چراغ‌ها</b> &rarr; تا پایان صدا در کمد پنهان شو. گاهی دوباره برمی‌گردد.</span>
+        <span><b>صدای نجوا در تاریکی</b> &rarr; سریع به سمت صدا بچرخ.</span>
+        <span><b>آواز گروهی بم</b> &rarr; چیزی تو را زیر نظر دارد. به آن نگاه نکن.</span>
+        <span><b>قدم‌های سنگین</b> &rarr; آن نابیناست. خمیده حرکت کن و هرگز ندو.</span>
+        <span><b>صدای نفس کشیدن در کمد</b> &rarr; بیش از حد مانده‌ای. بیرون بیا.</span>
+        <span>درهای قفل‌شده: کلید در یکی از کشوهاست. کشوها را برای یافتن سکه، باتری و باند جست‌وجو کن.</span>
+      </div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="opt-captions"> نمایش زیرنویس صداها</label>
+      <label>ماوس <input type="range" id="sens" min="0" max="5" step="1" value="2"></label>
+    </div>
+    <p id="best" class="best"></p>
+  </section>
+
+  <section id="paused" class="screen" hidden>
+    <h2>بازی متوقف شد</h2>
+    <button id="btn-resume" class="big">ادامه بازی</button>
+  </section>
+
+  <section id="dead" class="screen dead" hidden>
+    <p class="small">علت مرگ</p>
+    <h2 id="dead-by"></h2>
+    <p id="dead-tip" class="tip"></p>
+    <p id="dead-room" class="small"></p>
+    <button id="btn-retry" class="big">تلاش دوباره</button>
+  </section>
+
+  <section id="win" class="screen win" hidden>
+    <h2>نجات پیدا کردی</h2>
+    <p class="sub">پنجاه در؛ هوای شب هرگز چنین آرام نبوده است.</p>
+    <p id="win-stats" class="small"></p>
+    <button id="btn-again" class="big">بازگشت به خانه</button>
+  </section>
+
+  <noscript>این بازی برای اجرا به جاوااسکریپت و وب‌جی‌ال نیاز دارد.</noscript>
+  <script type="module" src="js/main.js?v=2"></script>
+  <script src="/hub.js" data-pos="bottom-left" defer></script>
+</body>
+</html>
